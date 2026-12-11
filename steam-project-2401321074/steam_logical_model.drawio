@@ -1,0 +1,211 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Logical Model" id="steam-logical">
+    <mxGraphModel dx="2233" dy="1773" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t3" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Users" vertex="1">
+          <mxGeometry height="186" width="270" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" parent="t3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=1;" value="PK  UserID : INT  IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" parent="t3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Username : NVARCHAR(50)  UQ, NN" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" parent="t3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Email : NVARCHAR(100)  UQ, NN" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" parent="t3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="PasswordHash : NVARCHAR(255)  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" parent="t3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="RegistrationDate : DATETIME  NN, DEFAULT GETDATE()" vertex="1">
+          <mxGeometry height="26" width="270" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="t9" parent="t3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Status : NVARCHAR(20)  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t10" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Purchases" vertex="1">
+          <mxGeometry height="160" width="270" x="480" as="geometry" />
+        </mxCell>
+        <mxCell id="t11" parent="t10" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=1;" value="PK  PurchaseID : INT  IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t12" parent="t10" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=2;" value="FK  UserID : INT  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t13" parent="t10" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="PurchaseDate : DATETIME  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="t14" parent="t10" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="TotalPrice : DECIMAL(10,2)  NN, CHECK &gt;= 0" vertex="1">
+          <mxGeometry height="26" width="270" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="t15" parent="t10" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="PurchaseStatus : NVARCHAR(20)  NN, CHECK IN (...)" vertex="1">
+          <mxGeometry height="26" width="270" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="t16" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Reviews" vertex="1">
+          <mxGeometry height="212" width="270" x="480" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="t17" parent="t16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=1;" value="PK  ReviewID : INT  IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t18" parent="t16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=2;" value="FK  UserID : INT  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t19" parent="t16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=2;" value="FK  GameID : INT  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="t20" parent="t16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Rating : INT  NN, CHECK 1..10" vertex="1">
+          <mxGeometry height="26" width="270" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="t21" parent="t16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Comment : NVARCHAR(1000)" vertex="1">
+          <mxGeometry height="26" width="270" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="t22" parent="t16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="ReviewDate : DATETIME  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t23" parent="t16" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="IsActive : BIT  NN, DEFAULT 1" vertex="1">
+          <mxGeometry height="26" width="270" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="t24" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="GameSessions" vertex="1">
+          <mxGeometry height="186" width="270" x="480" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="t25" parent="t24" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=1;" value="PK  SessionID : INT  IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t26" parent="t24" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=2;" value="FK  UserID : INT  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t27" parent="t24" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=2;" value="FK  GameID : INT  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="t28" parent="t24" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=2;" value="FK  PlatformID : INT  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="t29" parent="t24" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="StartTime : DATETIME  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="t30" parent="t24" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="DurationMinutes : INT  NN, CHECK &gt; 0" vertex="1">
+          <mxGeometry height="26" width="270" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t31" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Platforms" vertex="1">
+          <mxGeometry height="82" width="270" x="480" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="t32" parent="t31" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=1;" value="PK  PlatformID : INT  IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t33" parent="t31" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="PlatformName : NVARCHAR(20)  UQ, NN" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t34" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="PurchaseItems" vertex="1">
+          <mxGeometry height="108" width="270" x="960" as="geometry" />
+        </mxCell>
+        <mxCell id="t35" parent="t34" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=3;" value="PK,FK  PurchaseID : INT" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t36" parent="t34" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=3;" value="PK,FK  GameID : INT" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t37" parent="t34" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="PriceAtPurchase : DECIMAL(10,2)  NN, CHECK &gt;= 0" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="t38" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Games" vertex="1">
+          <mxGeometry height="186" width="270" x="960" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="t39" parent="t38" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=1;" value="PK  GameID : INT  IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t40" parent="t38" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=2;" value="FK  DeveloperID : INT  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t41" parent="t38" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Title : NVARCHAR(150)  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="t42" parent="t38" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Description : NVARCHAR(MAX)" vertex="1">
+          <mxGeometry height="26" width="270" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="t43" parent="t38" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="ReleaseDate : DATE  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="t44" parent="t38" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Price : DECIMAL(10,2)  NN, CHECK &gt;= 0" vertex="1">
+          <mxGeometry height="26" width="270" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t45" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Developers" vertex="1">
+          <mxGeometry height="134" width="270" x="1440" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="t46" parent="t45" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=1;" value="PK  DeveloperID : INT  IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t47" parent="t45" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Name : NVARCHAR(100)  NN" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t48" parent="t45" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Country : NVARCHAR(50)" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="t49" parent="t45" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Website : NVARCHAR(200)" vertex="1">
+          <mxGeometry height="26" width="270" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="t50" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="GameCategories" vertex="1">
+          <mxGeometry height="82" width="270" x="1440" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="t51" parent="t50" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=3;" value="PK,FK  GameID : INT" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t52" parent="t50" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=3;" value="PK,FK  CategoryID : INT" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t53" parent="1" style="swimlane;fontStyle=1;fontSize=14;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Categories" vertex="1">
+          <mxGeometry height="108" width="270" x="1920" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="t54" parent="t53" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=1;" value="PK  CategoryID : INT  IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t55" parent="t53" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="CategoryName : NVARCHAR(50)  UQ, NN" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t56" parent="t53" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontSize=12;fontStyle=0;" value="Description : NVARCHAR(255)" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="t57" edge="1" parent="1" source="t3" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t58" edge="1" parent="1" source="t3" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t59" edge="1" parent="1" source="t3" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t60" edge="1" parent="1" source="t10" style="html=1;endArrow=ERoneToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t61" edge="1" parent="1" source="t38" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t62" edge="1" parent="1" source="t38" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t63" edge="1" parent="1" source="t38" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t64" edge="1" parent="1" source="t45" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t65" edge="1" parent="1" source="t38" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t66" edge="1" parent="1" source="t53" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t67" edge="1" parent="1" source="t31" style="html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;endFill=0;startFill=0;strokeWidth=1.5;endSize=14;startSize=14;" target="t24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=22;fontStyle=1;align=left;" value="Steam - Логически модел (Crow&#39;s Foot нотация)" vertex="1">
+          <mxGeometry height="40" width="800" y="-130" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;fontSize=13;align=left;whiteSpace=wrap;" value="PK = първичен ключ (получер); FK = външен ключ (курсив); UQ = уникално; NN = NOT NULL. Връзките са от родителската таблица (едно) към дъщерната (много)." vertex="1">
+          <mxGeometry height="40" width="1100" y="-85" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
